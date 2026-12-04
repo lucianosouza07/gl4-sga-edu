@@ -12,7 +12,7 @@ const TabelaProfessores: React.FC<Props> = ({ professores, onEditar, onExcluir, 
   if (carregando) {
     return (
       <div className="sem-dados" role="status" aria-live="polite">
-        ⏳ Carregando professores…
+        Carregando professores…
       </div>
     );
   }
@@ -20,7 +20,7 @@ const TabelaProfessores: React.FC<Props> = ({ professores, onEditar, onExcluir, 
   if (professores.length === 0) {
     return (
       <div className="sem-dados" role="status">
-        📋 Nenhum professor cadastrado ainda.
+        Nenhum professor cadastrado ainda.
       </div>
     );
   }
@@ -60,14 +60,14 @@ const TabelaProfessores: React.FC<Props> = ({ professores, onEditar, onExcluir, 
                     onClick={() => onEditar(prof)}
                     aria-label={`Editar professor ${prof.nome}`}
                   >
-                    ✏️ Editar
+                    Editar
                   </button>
                   <button
                     className="btn btn-perigo btn-sm"
                     onClick={() => onExcluir(prof)}
                     aria-label={`Excluir professor ${prof.nome}`}
                   >
-                    🗑️ Excluir
+                    Excluir
                   </button>
                 </div>
               </td>

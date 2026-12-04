@@ -4,33 +4,49 @@
    ========================================================================== */
 
 :root {
-  /* Brand & Neutrals (DESIGN.md) */
-  --primary: #5B2333;
-  --primary-hover: #481b28;
-  --primary-container: #F3E4E8;
-  --neutral-bg: #F7F2E9;
+  /* Brand & Neutrals — Design System Vinho Bordô & Rosé Unificado */
+  --primary: #701834;
+  --primary-hover: #561127;
+  --primary-container: #F3E2E5;
+  --neutral-bg: #F8F3F0;
   --surface: #FFFFFF;
-  --on-surface: #3A2E32;
-  --on-surface-variant: #63575B; /* Ajustado para WCAG AA >= 4.5:1 */
-  --outline: #E8DFD8;
-  --outline-light: #F0EAE1;
+  --on-surface: #3A242B;
+  --on-surface-variant: #6E5159; /* WCAG AA >= 4.5:1 */
+  --outline: #EBDCE0;
+  --outline-light: #F2E7EA;
+  --row-hover: #FCF7F8;
 
-  /* Semantics / Pastels */
-  --secondary: #A8D5A0;
-  --secondary-container: #E4F2E1;
-  --secondary-text: #2D6A2D;
+  /* KPIs Unificados (Paleta Rosé Suave) */
+  --kpi-bg: #F3E2E5;
+  --kpi-border: #EAD5DA;
+  --kpi-icon-bg: #E8C2CA;
+  --kpi-icon-color: #6E1632;
 
-  --tertiary: #F2D675;
-  --tertiary-container: #FBF3D6;
-  --tertiary-text: #7A5F10;
+  /* Semantics — Família Vinho / Rosé / Ameixa (WCAG AA >= 4.5:1) */
+  --secondary: #964B62;
+  --secondary-container: #F3E2E5;
+  --secondary-text: #701834;
 
-  --error: #E8879C;
-  --error-container: #FBE3E8;
-  --error-text: #9E2B44;
+  --tertiary: #C98A9B;
+  --tertiary-container: #F4E4E8;
+  --tertiary-text: #8C4B5E;
 
-  --info: #B9A8D9;
-  --info-container: #EFEBFF;
-  --info-text: #4C3C78;
+  --error: #B4324E;
+  --error-container: #FBE4EA;
+  --error-text: #8F1D38;
+  --erro: var(--error-text);
+
+  --info: #B77C8E;
+  --info-container: #F0E3E8;
+  --info-text: #5E2B3D;
+
+  /* Footer & Focus */
+  --footer-wave: #EED8DA;
+  --footer-bg: #74283C;
+  --footer-text: #FFFFFF;
+  --footer-text-muted: #F2DCE1;
+  --focus-ring: #701834;
+  --focus-ring-inverse: #F2DCE1;
 
   /* Spacing & Sizing */
   --sidebar-w: 260px;
@@ -41,9 +57,9 @@
   --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 16px rgba(91, 35, 51, 0.08);
-  --shadow-lg: 0 8px 24px rgba(91, 35, 51, 0.12);
+  --shadow-sm: 0 2px 6px rgba(112, 24, 52, 0.05);
+  --shadow-md: 0 4px 16px rgba(112, 24, 52, 0.10);
+  --shadow-lg: 0 8px 24px rgba(112, 24, 52, 0.14);
 
   /* Fonts */
   --font-headline: "Poppins", system-ui, -apple-system, sans-serif;
@@ -98,15 +114,15 @@ button {
   left: 0;
   right: 0;
   min-height: 42px;
-  background: #251B1E;
-  color: #F7F2E9;
+  background: #4A1224;
+  color: #F8F3F0;
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 4px 20px;
   font-size: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 8px rgba(74, 18, 36, 0.25);
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -116,7 +132,7 @@ button {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  color: #F2D675;
+  color: #F2DCE1;
 }
 
 .homolog-bar .btn-group {
@@ -147,13 +163,13 @@ button {
 
 .homolog-btn.active {
   background: var(--primary);
-  border-color: #F2D675;
+  border-color: var(--kpi-icon-bg);
   color: #fff;
   font-weight: 600;
 }
 
 .homolog-btn.btn-destaque {
-  background: #4A1829;
+  background: var(--primary-hover);
   border-color: var(--secondary);
   color: #fff;
 }
@@ -250,7 +266,7 @@ button {
 }
 
 .nav-item:hover {
-  background: rgba(91, 35, 51, 0.06);
+  background: rgba(112, 24, 52, 0.08);
   color: var(--primary);
 }
 
@@ -371,7 +387,12 @@ button {
 
 .search-box input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(91, 35, 51, 0.12);
+  box-shadow: 0 0 0 3px rgba(112, 24, 52, 0.14);
+}
+
+.search-box input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .search-box svg {
@@ -407,7 +428,7 @@ button {
 }
 
 .notif-btn:hover {
-  background: #fdfaf5;
+  background: var(--row-hover);
   border-color: var(--primary);
 }
 
@@ -445,7 +466,7 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2D6A2D;
+  background: var(--primary);
 }
 
 /* CONTENT BODY */
@@ -498,6 +519,8 @@ button {
   gap: 12px;
   min-width: 0;
   position: relative;
+  background-color: var(--kpi-bg);
+  border: 1px solid var(--kpi-border);
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -507,17 +530,12 @@ button {
   box-shadow: var(--shadow-md);
 }
 
-.kpi-card.kpi-green {
-  background-color: var(--secondary-container);
-}
-.kpi-card.kpi-yellow {
-  background-color: var(--tertiary-container);
-}
-.kpi-card.kpi-purple {
-  background-color: var(--info-container);
-}
-.kpi-card.kpi-pink {
-  background-color: var(--error-container);
+.kpi-card.kpi-green,
+.kpi-card.kpi-yellow,
+.kpi-card.kpi-purple,
+.kpi-card.kpi-pink,
+.kpi-card.kpi-rose {
+  background-color: var(--kpi-bg);
 }
 
 .kpi-info {
@@ -561,21 +579,14 @@ button {
   justify-content: center;
 }
 
-.kpi-green .kpi-icon-box {
-  background: var(--secondary);
-  color: var(--secondary-text);
-}
-.kpi-yellow .kpi-icon-box {
-  background: var(--tertiary);
-  color: var(--tertiary-text);
-}
-.kpi-purple .kpi-icon-box {
-  background: var(--info);
-  color: var(--info-text);
-}
-.kpi-pink .kpi-icon-box {
-  background: var(--error);
-  color: var(--error-text);
+.kpi-icon-box,
+.kpi-green .kpi-icon-box,
+.kpi-yellow .kpi-icon-box,
+.kpi-purple .kpi-icon-box,
+.kpi-pink .kpi-icon-box,
+.kpi-rose .kpi-icon-box {
+  background: var(--kpi-icon-bg);
+  color: var(--kpi-icon-color);
 }
 
 /* ==========================================================================
@@ -678,7 +689,7 @@ button {
   padding: 9px 5px;
   font-size: 11.5px;
   color: var(--on-surface);
-  border-bottom: 1px solid #F8F5F1;
+  border-bottom: 1px solid var(--outline-light);
   vertical-align: middle;
 }
 
@@ -687,7 +698,7 @@ button {
 }
 
 .custom-table tr:hover td {
-  background: #FCFAF7;
+  background: var(--row-hover);
 }
 
 .td-main {
@@ -730,8 +741,8 @@ button {
 }
 
 .badge-success {
-  background: var(--secondary-container);
-  color: var(--secondary-text);
+  background: var(--secondary);
+  color: #FFFFFF;
 }
 .badge-warning {
   background: var(--tertiary-container);
@@ -1013,7 +1024,7 @@ button {
 }
 
 .portal-hero {
-  background: linear-gradient(135deg, var(--primary) 0%, #3e1622 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #4A1224 100%);
   border-radius: var(--radius-lg);
   color: #fff;
   padding: 40px;
@@ -1030,7 +1041,7 @@ button {
   bottom: -40px;
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, rgba(242, 214, 117, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(232, 194, 202, 0.2) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -1090,7 +1101,7 @@ button {
   font-family: var(--font-headline);
   font-size: 22px;
   font-weight: 700;
-  color: #F2D675;
+  color: var(--footer-text-muted);
 }
 
 .portal-metrica-label {
@@ -1268,7 +1279,7 @@ button {
   color: var(--primary);
 }
 .btn-secundario:hover:not(:disabled) {
-  background: #E8D3D8;
+  background: var(--kpi-icon-bg);
 }
 
 .btn-perigo {
@@ -1276,7 +1287,7 @@ button {
   color: var(--error-text);
 }
 .btn-perigo:hover:not(:disabled) {
-  background: #F8CAD4;
+  background: #F4CDD8;
 }
 
 .btn-sm {
@@ -1428,9 +1439,13 @@ button {
 }
 
 .form-grupo input:focus, .form-grupo select:focus {
-  outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(91, 35, 51, 0.12);
+  box-shadow: 0 0 0 3px rgba(112, 24, 52, 0.14);
+}
+
+.form-grupo input:focus-visible, .form-grupo select:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .form-grupo input[aria-invalid="true"] {
@@ -1540,16 +1555,20 @@ button {
 }
 
 .login-form input:focus {
-  outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(91, 35, 51, 0.12);
+  box-shadow: 0 0 0 3px rgba(112, 24, 52, 0.14);
+}
+
+.login-form input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .login-btn {
   background: var(--primary);
   color: #fff;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   padding: 12px;
   font-size: 14px;
   font-weight: 600;
@@ -1743,8 +1762,8 @@ button {
   border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 600;
-  background: var(--secondary-container);
-  color: var(--secondary-text);
+  background: var(--secondary);
+  color: #FFFFFF;
   margin-top: 4px;
 }
 
@@ -1778,7 +1797,7 @@ button {
    ACESSIBILIDADE (WCAG AA)
    ========================================================================== */
 :focus-visible {
-  outline: 3px solid var(--tertiary);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -1792,4 +1811,330 @@ button {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ==========================================================================
+   REDESIGN DA TELA PRINCIPAL — PALETA VINHO & ROSÉ (007-main-screen-color-redesign)
+   Escopo isolado em .home-public-theme para preservar :root e demais telas.
+   ========================================================================== */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header-publica {
+  background: var(--neutral-bg);
+  border-bottom: 1px solid var(--outline);
+  padding: 0 32px;
+  height: var(--header-h);
+}
+
+.home-public-theme {
+  --home-bg: #F8F3F0;
+  --home-surface: #FFFFFF;
+  --home-primary: #701834;
+  --home-primary-hover: #561127;
+  --home-on-surface: #3A242B;
+  --home-on-surface-variant: #6E5159;
+  --home-outline: #EBDCE0;
+  --home-outline-light: #F2E7EA;
+  --home-row-hover: #FCF7F8;
+  --home-kpi-bg: #F3E2E5;
+  --home-kpi-border: #EAD5DA;
+  --home-kpi-icon-bg: #E8C2CA;
+  --home-kpi-icon-color: #6E1632;
+  --home-badge-ativo-bg: #964B62;
+  --home-badge-ativo-text: #FFFFFF;
+  --home-badge-breve-bg: #F4E4E8;
+  --home-badge-breve-text: #8C4B5E;
+  --home-footer-wave: #EED8DA;
+  --home-footer-bg: #74283C;
+  --home-footer-text: #FFFFFF;
+  --home-footer-text-muted: #F2DCE1;
+  --home-focus-ring: #701834;
+  --home-focus-ring-inverse: #F2DCE1;
+
+  /* Remapeamento seguro restrito à tela principal pública */
+  --primary: var(--home-primary);
+  --primary-hover: var(--home-primary-hover);
+  --neutral-bg: var(--home-bg);
+  --surface: var(--home-surface);
+  --on-surface: var(--home-on-surface);
+  --on-surface-variant: var(--home-on-surface-variant);
+  --outline: var(--home-outline);
+  --outline-light: var(--home-outline-light);
+
+  background-color: var(--home-bg);
+  color: var(--home-on-surface);
+}
+
+.home-public-theme .content-body {
+  padding: 20px 32px 32px 32px;
+}
+
+.home-public-theme .brand-icon {
+  background: var(--home-primary);
+  color: #FFFFFF;
+}
+
+.home-public-theme .brand-name {
+  color: var(--home-primary);
+}
+
+.home-public-theme .brand-subtitle {
+  color: var(--home-on-surface-variant);
+}
+
+.home-public-theme .search-box input {
+  background: var(--home-surface);
+  border-color: var(--home-outline);
+  color: var(--home-on-surface);
+}
+
+.home-public-theme .search-box input::placeholder {
+  color: var(--home-on-surface-variant);
+}
+
+.home-public-theme .search-box input:focus {
+  border-color: var(--home-primary);
+  box-shadow: 0 0 0 3px rgba(112, 24, 52, 0.14);
+}
+
+.home-public-theme .search-box input:focus-visible {
+  outline: 3px solid var(--home-focus-ring);
+  outline-offset: 2px;
+}
+
+.home-public-theme .notif-btn {
+  background: var(--home-surface);
+  border-color: var(--home-outline);
+  color: var(--home-on-surface);
+}
+
+.home-public-theme .notif-btn:hover {
+  background: var(--home-row-hover);
+  border-color: var(--home-primary);
+}
+
+.home-public-theme .btn-primario {
+  background: var(--home-primary);
+  color: #FFFFFF;
+}
+
+.home-public-theme .btn-primario:hover:not(:disabled) {
+  background: var(--home-primary-hover);
+}
+
+.home-public-theme .greeting-title {
+  color: var(--home-on-surface);
+}
+
+.home-public-theme .greeting-subtitle {
+  color: var(--home-on-surface-variant);
+}
+
+/* US1 — 4 Cartões KPI unificados na paleta rosé suave */
+.home-public-theme .kpi-card.kpi-rose {
+  background-color: var(--home-kpi-bg);
+  border: 1px solid var(--home-kpi-border);
+  box-shadow: 0 2px 6px rgba(112, 24, 52, 0.05);
+}
+
+.home-public-theme .kpi-card.kpi-rose:hover {
+  box-shadow: 0 4px 16px rgba(112, 24, 52, 0.10);
+}
+
+.home-public-theme .kpi-card.kpi-rose .kpi-label {
+  color: var(--home-on-surface-variant);
+}
+
+.home-public-theme .kpi-card.kpi-rose .kpi-value {
+  color: var(--home-on-surface);
+}
+
+.home-public-theme .kpi-card.kpi-rose .kpi-icon-box {
+  background: var(--home-kpi-icon-bg);
+  color: var(--home-kpi-icon-color);
+}
+
+/* US2 — Tabela de Módulos, selos e botão pílula */
+.home-public-theme .card {
+  background: var(--home-surface);
+  border-color: var(--home-outline-light);
+  box-shadow: 0 2px 10px rgba(112, 24, 52, 0.04);
+}
+
+.home-public-theme .card-title {
+  color: var(--home-primary);
+}
+
+.home-public-theme .custom-table th {
+  color: var(--home-on-surface-variant);
+  border-bottom-color: var(--home-outline-light);
+}
+
+.home-public-theme .custom-table td {
+  color: var(--home-on-surface);
+  border-bottom-color: var(--home-outline-light);
+}
+
+.home-public-theme .custom-table tr:hover td {
+  background: var(--home-row-hover);
+}
+
+.badge-modulo-ativo {
+  background: var(--home-badge-ativo-bg, #964B62);
+  color: var(--home-badge-ativo-text, #FFFFFF);
+}
+
+.badge-modulo-breve {
+  background: var(--home-badge-breve-bg, #F4E4E8);
+  color: var(--home-badge-breve-text, #8C4B5E);
+}
+
+.btn-modulo-acesso {
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* US3 — Rodapé institucional padrão e variante com ondas duplas integradas */
+.rodape-institucional {
+  margin-top: auto;
+  font-size: 12.5px;
+  background: var(--primary);
+  color: rgba(255, 255, 255, 0.85);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rodape-institucional .rodape-conteudo {
+  padding: 20px 24px;
+}
+
+.rodape-institucional .rodape-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rodape-institucional .rodape-marca {
+  color: #FFFFFF;
+}
+
+.rodape-institucional .rodape-subtitulo {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.rodape-institucional .rodape-meta {
+  text-align: right;
+  font-size: 11.5px;
+}
+
+.rodape-institucional .rodape-sprint-ref {
+  color: var(--footer-text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.rodape-institucional--ondas {
+  background: transparent;
+  border-top: none;
+  color: var(--home-footer-text, #FFFFFF);
+}
+
+.rodape-ondas {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rodape-ondas svg {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-bottom: -1px;
+}
+
+.rodape-institucional--ondas .rodape-conteudo {
+  background: var(--home-footer-bg, #74283C);
+  color: var(--home-footer-text, #FFFFFF);
+  padding: 18px 32px 24px 32px;
+}
+
+.rodape-institucional--ondas .rodape-subtitulo,
+.rodape-institucional--ondas .rodape-sprint-ref {
+  color: var(--home-footer-text-muted, #F2DCE1);
+}
+
+/* Foco acessível na tela principal (substitui anel amarelo por vinho bordô) */
+.home-public-theme :focus-visible {
+  outline: 3px solid var(--home-focus-ring);
+  outline-offset: 2px;
+}
+
+.home-public-theme .rodape-institucional :focus-visible {
+  outline: 3px solid var(--home-focus-ring-inverse);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .home-public-theme .content-body {
+    padding: 18px 24px 28px 24px;
+  }
+  .rodape-ondas svg {
+    height: 52px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header-publica {
+    padding: 12px 16px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .home-public-theme .content-body {
+    padding: 16px 16px 24px 16px;
+  }
+  .rodape-ondas svg {
+    height: 40px;
+  }
+  .rodape-institucional--ondas .rodape-conteudo {
+    padding: 16px 16px 20px 16px;
+  }
+  .rodape-institucional .rodape-meta {
+    text-align: left;
+  }
+}
+
+@media (forced-colors: active) {
+  .kpi-card,
+  .badge,
+  .badge-modulo-ativo,
+  .badge-modulo-breve,
+  .btn-modulo-acesso,
+  .btn-primario,
+  .login-btn,
+  .search-box input,
+  .notif-btn,
+  .form-grupo input,
+  .form-grupo select,
+  .login-form input {
+    border: 1px solid CanvasText;
+  }
+  :focus-visible,
+  .search-box input:focus-visible,
+  .form-grupo input:focus-visible,
+  .login-form input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }

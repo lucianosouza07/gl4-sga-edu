@@ -86,8 +86,10 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const isHomePublica = !usuarioLogado && pagina === "home";
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+    <div className={isHomePublica ? "app-shell home-public-theme" : "app-shell"}>
       {/* NAVBAR INSTITUCIONAL: exibida quando na Home pública ou no Cadastro de Professores */}
       {(!usuarioLogado || pagina === "professores") && pagina !== "login" && (
         <Navbar
@@ -130,7 +132,7 @@ const App: React.FC = () => {
         ) : (
           <main style={{ padding: "40px 20px", textAlign: "center", minHeight: "60vh" }}>
             <div className="alerta alerta-erro" style={{ maxWidth: "500px", margin: "0 auto 20px" }}>
-              ⛔ Acesso Restrito: Seu perfil ({usuarioLogado ? usuarioLogado.perfil : "Visitante"}) não tem permissão para acessar o módulo de cadastro de professores.
+              Acesso Restrito: Seu perfil ({usuarioLogado ? usuarioLogado.perfil : "Visitante"}) não tem permissão para acessar o módulo de cadastro de professores.
             </div>
             <button className="btn btn-primario" onClick={() => handleNavegar("home")}>
               Voltar ao Início
@@ -149,7 +151,7 @@ const App: React.FC = () => {
 
       {/* RODAPÉ INSTITUCIONAL: exibido na Home pública e na página de Professores */}
       {(!usuarioLogado || pagina === "professores") && pagina !== "login" && (
-        <Rodape />
+        <Rodape comOndas />
       )}
     </div>
   );

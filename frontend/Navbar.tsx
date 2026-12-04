@@ -26,16 +26,7 @@ const Navbar: React.FC<Props> = ({
   onLogout,
 }) => {
   return (
-    <header
-      className="app-header"
-      style={{
-        background: "var(--neutral-bg)",
-        borderBottom: "1px solid var(--outline)",
-        padding: "0 32px",
-        height: "var(--header-h)",
-      }}
-      role="banner"
-    >
+    <header className="app-header app-header-publica" role="banner">
       {/* 3. LOGO NO CANTO SUPERIOR ESQUERDO COM O ÍCONE PRESENTE NAS DEMAIS TELAS */}
       <button
         onClick={() => onNavegar("home")}
@@ -68,7 +59,7 @@ const Navbar: React.FC<Props> = ({
       <div className="header-actions">
         {/* BARRA DE PESQUISA (POSICIONADA À DIREITA, PRÓXIMA ÀS NOTIFICAÇÕES) */}
         <div className="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -80,7 +71,7 @@ const Navbar: React.FC<Props> = ({
         </div>
 
         <button className="notif-btn" title="Notificações" aria-label="Notificações">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
@@ -98,7 +89,7 @@ const Navbar: React.FC<Props> = ({
                 borderRadius: "var(--radius-pill)",
               }}
             >
-              👤 {usuarioLogado.nome}
+              {usuarioLogado.nome}
             </span>
             <button
               onClick={onLogout}
@@ -121,7 +112,7 @@ const Navbar: React.FC<Props> = ({
               boxShadow: "var(--shadow-sm)",
             }}
           >
-            🔑 Entrar (Login)
+            Entrar (Login)
           </button>
         )}
       </div>

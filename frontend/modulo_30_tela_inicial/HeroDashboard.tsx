@@ -38,15 +38,15 @@ const HeroDashboard: React.FC<Props> = ({ metricas, isOnline, onIrParaLogin }) =
     <section className="portal-hero" aria-label="Painel de boas-vindas do sistema">
       <div className="portal-hero-top">
         <span className="portal-tag-semestre">
-          🏛️ UNEB Campus II · Semestre Ativo <strong>2026.2</strong>
+          UNEB Campus II · Semestre Ativo <strong>2026.2</strong>
         </span>
         <span style={{ fontSize: "12.5px", opacity: 0.9 }}>
-          📅 {dataAtual}
+          {dataAtual}
         </span>
       </div>
 
       <div style={{ maxWidth: "800px" }}>
-        <p style={{ fontSize: "13.5px", color: "var(--tertiary)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "6px" }}>
+        <p style={{ fontSize: "13.5px", color: "var(--footer-text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "6px" }}>
           Portal Integrado de Gestão Acadêmica
         </p>
         <h1 className="portal-hero-title">
@@ -72,16 +72,16 @@ const HeroDashboard: React.FC<Props> = ({ metricas, isOnline, onIrParaLogin }) =
           className="btn"
           onClick={onIrParaLogin}
           style={{
-            background: "var(--tertiary)",
-            color: "var(--on-surface)",
+            background: "var(--surface)",
+            color: "var(--primary)",
             padding: "12px 24px",
             fontSize: "14px",
             fontWeight: 700,
-            borderRadius: "var(--radius-sm)",
+            borderRadius: "var(--radius-pill)",
             boxShadow: "0 4px 14px rgba(0,0,0,0.2)",
           }}
         >
-          🔑 Entrar no Portal (Matrícula e Senha)
+          Entrar no Portal (Matrícula e Senha)
         </button>
 
         <button
@@ -97,7 +97,7 @@ const HeroDashboard: React.FC<Props> = ({ metricas, isOnline, onIrParaLogin }) =
             borderRadius: "var(--radius-sm)",
           }}
         >
-          👥 Conhecer Opções de Acesso por Perfil ↓
+          Conhecer Opções de Acesso por Perfil ↓
         </button>
       </div>
 
@@ -116,7 +116,7 @@ const HeroDashboard: React.FC<Props> = ({ metricas, isOnline, onIrParaLogin }) =
           <div className="portal-metrica-label">Professores Cadastrados</div>
         </div>
         <div className="portal-metrica-item" role="listitem">
-          <div className="portal-metrica-num" style={{ color: isOnline ? "#A8D5A0" : "#E8879C" }}>
+          <div className="portal-metrica-num" style={{ color: isOnline ? "#FFFFFF" : "var(--kpi-icon-bg)" }}>
             {isOnline ? "Online" : "Operacional"}
           </div>
           <div className="portal-metrica-label">Status da API (FastAPI)</div>
