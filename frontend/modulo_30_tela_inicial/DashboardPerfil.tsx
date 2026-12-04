@@ -162,7 +162,7 @@ export const DashboardPerfil: React.FC<Props> = ({ perfilId, onNavegar, onLogout
                 className="btn btn-primario btn-sm"
                 onClick={() => onNavegar("professores")}
               >
-                👨‍🏫 Gerenciar Professores (GL4-34)
+                Gerenciar Professores (GL4-34)
               </button>
             )}
           </div>
@@ -516,7 +516,7 @@ export const DashboardPerfil: React.FC<Props> = ({ perfilId, onNavegar, onLogout
                     <div className="donut-container" style={{ gap: "12px", padding: "4px 0" }}>
                       <div className="donut-visual" style={{ width: "120px", height: "120px" }}>
                         <svg width="120" height="120" viewBox="0 0 120 120">
-                          <circle cx="60" cy="60" r="44" fill="none" stroke="#F0EAE1" strokeWidth="16" />
+                          <circle cx="60" cy="60" r="44" fill="none" stroke="var(--outline-light)" strokeWidth="16" />
                           <circle
                             cx="60"
                             cy="60"
@@ -778,8 +778,8 @@ export const DashboardPerfil: React.FC<Props> = ({ perfilId, onNavegar, onLogout
                       <svg width="100%" height="120" viewBox="0 0 320 120" preserveAspectRatio="none">
                         <defs>
                           <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#5B2333" stopOpacity="0.2" />
-                            <stop offset="100%" stopColor="#5B2333" stopOpacity="0.0" />
+                            <stop offset="0%" stopColor="#701834" stopOpacity="0.22" />
+                            <stop offset="100%" stopColor="#701834" stopOpacity="0.0" />
                           </linearGradient>
                         </defs>
                         <path d="M10,100 L60,85 L120,95 L180,70 L240,80 L300,45 L300,115 L10,115 Z" fill="url(#revGrad)" />
@@ -835,9 +835,9 @@ export const DashboardPerfil: React.FC<Props> = ({ perfilId, onNavegar, onLogout
 
         {/* RODAPÉ ORGÂNICO (ONDAS ESTILIZADAS) */}
         <footer className="footer-waves" aria-hidden="true">
-          <svg viewBox="0 0 1180 60" preserveAspectRatio="none" fill="none">
-            <path d="M0,35 C150,10 300,55 450,30 C600,5 750,50 900,25 C1050,0 1150,30 1180,35 L1180,60 L0,60 Z" fill="#5B2333" opacity="0.08" />
-            <path d="M0,45 C200,25 400,60 600,40 C800,20 1000,55 1180,42 L1180,60 L0,60 Z" fill="#5B2333" opacity="0.15" />
+          <svg viewBox="0 0 1440 76" preserveAspectRatio="none" fill="none">
+            <path d="M0,42 C180,10 360,54 570,36 C780,18 980,4 1190,20 C1310,29 1385,34 1440,30 L1440,76 L0,76 Z" fill="var(--footer-wave, #EED8DA)" />
+            <path d="M0,56 C160,30 330,44 520,56 C720,68 920,24 1140,32 C1280,37 1370,52 1440,48 L1440,76 L0,76 Z" fill="var(--footer-bg, #74283C)" />
           </svg>
         </footer>
       </main>

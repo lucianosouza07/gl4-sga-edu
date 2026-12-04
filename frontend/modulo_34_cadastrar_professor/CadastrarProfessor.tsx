@@ -102,9 +102,9 @@ const CadastrarProfessor: React.FC = () => {
       <div className="container">
         {/* Cabeçalho */}
         <div className="pagina-cabecalho">
-          <h1>👨‍🏫 Professores</h1>
+          <h1>Professores</h1>
           <button className="btn btn-primario" onClick={abrirFormNovo} aria-label="Cadastrar novo professor">
-            ➕ Novo Professor
+            Novo Professor
           </button>
         </div>
 
@@ -115,7 +115,7 @@ const CadastrarProfessor: React.FC = () => {
             role="alert"
             aria-live="assertive"
           >
-            {mensagem.tipo === "sucesso" ? "✅" : "⚠️"} {mensagem.texto}
+            {mensagem.texto}
           </div>
         )}
 

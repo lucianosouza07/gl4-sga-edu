@@ -18,8 +18,8 @@ const CardModulo: React.FC<Props> = ({ icone, nome, descricao, status, contador,
         <div className="card-info">
           <div className="card-nome">{nome}</div>
           {status === "ativo"
-            ? <span className="badge-ativo">✅ Ativo</span>
-            : <span className="badge-em-breve">🔒 Em breve</span>
+            ? <span className="badge-ativo">Ativo</span>
+            : <span className="badge-em-breve">Em breve</span>
           }
         </div>
       </div>

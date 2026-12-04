@@ -96,7 +96,7 @@ const FormularioProfessor: React.FC<Props> = ({
       <div className="form-modal">
         <h2 id="form-titulo">{professor ? "Editar Professor" : "Novo Professor"}</h2>
 
-        {erro && <div className="alerta alerta-erro" role="alert">⚠️ {erro}</div>}
+        {erro && <div className="alerta alerta-erro" role="alert">{erro}</div>}
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-grade">

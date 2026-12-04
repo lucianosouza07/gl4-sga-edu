@@ -136,7 +136,7 @@ const Login: React.FC<Props> = ({ onLogin, onVoltar }) => {
               setSucesso(null);
             }}
           >
-            🔑 Acessar o Portal
+            Acessar o Portal
           </button>
           <button
             className={`login-tab ${abaAtiva === "recuperar" ? "ativo" : ""}`}
@@ -146,19 +146,19 @@ const Login: React.FC<Props> = ({ onLogin, onVoltar }) => {
               setSucesso(null);
             }}
           >
-            🔒 Esqueci Minha Senha
+            Esqueci Minha Senha
           </button>
         </div>
 
         {/* Mensagens de feedback */}
         {erro && (
           <div className="alerta alerta-erro" role="alert" aria-live="assertive">
-            ⚠️ {erro}
+            {erro}
           </div>
         )}
         {sucesso && (
           <div className="alerta alerta-sucesso" role="alert" aria-live="polite">
-            ✅ {sucesso}
+            {sucesso}
           </div>
         )}
 
